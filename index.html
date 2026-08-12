@@ -1,363 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plan de estudio</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de estudio</title>
 
-<style>
-  :root {
-    --bg: #f7f5f2;
-    --card: #ffffff;
-    --text: #2f2b2a;
-    --muted: #817a76;
-    --border: #e6e0db;
-    --accent: #8f6b7c;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 32px 18px 50px;
-  }
-
-  header {
-    margin-bottom: 24px;
-  }
-
-  h1 {
-    margin: 0 0 6px;
-    font-size: 30px;
-  }
-
-  .subtitle {
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .days {
-    display: grid;
-    gap: 14px;
-  }
-
-  .day {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .day-head {
-    padding: 15px 18px;
-    background: #fbfaf9;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .day-title {
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  .subjects {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .subject {
-    padding: 16px 18px 18px;
-  }
-
-  .subject + .subject {
-    border-left: 1px solid var(--border);
-  }
-
-  .subject-title {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  li {
-    margin: 7px 0;
-  }
-
-  label {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    cursor: pointer;
-    line-height: 1.35;
-    padding: 7px 8px;
-    border-radius: 9px;
-  }
-
-  label:hover {
-    background: #faf8f7;
-  }
-
-  input {
-    margin-top: 3px;
-    width: 17px;
-    height: 17px;
-    accent-color: var(--accent);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .task.done span {
-    text-decoration: line-through;
-    color: #aaa29d;
-  }
-
-  .footer {
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-  }
-
-  @media (max-width: 700px) {
-    .subjects {
-      grid-template-columns: 1fr;
-    }
-
-    .subject + .subject {
-      border-left: 0;
-      border-top: 1px solid var(--border);
-    }
-
-    h1 {
-      font-size: 26px;
-    }
-  }
-</style>
-</head>
-
-<body>
-
-<div class="wrap">
-
-  <header>
-    <h1>📚 Plan de estudio</h1>
-    <p class="subtitle">
-      Marcá cada tema a medida que lo estudiás.
-    </p>
-  </header>
-
-  <div class="days" id="days"></div>
-
-  <div class="footer">
-    Tu progreso se guarda automáticamente en este navegador.
-  </div>
-
-</div>
-
-<script>
-
-const plan = [
-
-  {
-    day: "Martes",
-    subjects: [
-      {
-        name: "Quirúrgica",
-        tasks: [
-          "U1",
-	"Cáncer de mama"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U1",
-          "U2",
-          "U3"
-        ]
+    <style>
+      :root {
+        --bg: #f7f5f2;
+        --card: #ffffff;
+        --text: #2f2b2a;
+        --muted: #817a76;
+        --border: #e6e0db;
+        --accent: #8f6b7c;
       }
-    ]
-  },
 
-  {
-    day: "Miércoles",
-    subjects: [
-      {
-        name: "Quirúrgica",
-        tasks: [
-          "Tórax",
-	 "Abdomen"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U4"
-        ]
+      * {
+        box-sizing: border-box;
       }
-    ]
-  },
 
-  {
-    day: "Jueves",
-    subjects: [
-      {
-        name: "Quirúrgica",
-        tasks: [
-	"TEC",
-	"Procesos cerebrales",
-	"(Hidrocefalia)"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U5"
-        ]
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
       }
-    ]
-  },
 
-  {
-    day: "Viernes",
-    subjects: [
-      {
-        name: "Quirúrgica",
-        tasks: [
-          "Compresión de raquis",
-	"SNP",
-          "(Hidrocefalia)"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U6"
-        ]
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 18px 50px;
       }
-    ]
-  },
 
-  {
-    day: "Sábado",
-    subjects: [
-      {
-        name: "Quirúrgica",
-        tasks: [
-          "UPP",
-          "Quemados"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U7"
-        ]
+      header {
+        margin-bottom: 24px;
       }
-    ]
-  },
 
-  {
-    day: "Domingo",
-    subjects: [
-      {
-        name: "SNP",
-        tasks: [
-          "Amputados"
-        ]
-      },
-      {
-        name: "Legal",
-        tasks: [
-          "U8"
-        ]
+      h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
       }
-    ]
-  }
 
-];
+      .subtitle {
+        color: var(--muted);
+        margin: 0;
+      }
 
-const saved = JSON.parse(
-  localStorage.getItem("studyProgress") || "{}"
-);
+      .days {
+        display: grid;
+        gap: 14px;
+      }
 
-function key(day, subject, task) {
-  return `${day}||${subject}||${task}`;
-}
+      .day {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
 
-function render() {
+      .day-head {
+        padding: 15px 18px;
+        background: #fbfaf9;
+        border-bottom: 1px solid var(--border);
+      }
 
-  const container = document.getElementById("days");
+      .day-title {
+        font-size: 18px;
+        font-weight: bold;
+      }
 
-  container.innerHTML = "";
+      .subjects {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
 
-  plan.forEach((dayData) => {
+      .subject {
+        padding: 16px 18px 18px;
+      }
 
-    const card = document.createElement("section");
-    card.className = "day";
+      .subject + .subject {
+        border-left: 1px solid var(--border);
+      }
 
-    const head = document.createElement("div");
-    head.className = "day-head";
+      .subject-title {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
 
-    head.innerHTML = `
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      li {
+        margin: 7px 0;
+      }
+
+      label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        cursor: pointer;
+        line-height: 1.35;
+        padding: 7px 8px;
+        border-radius: 9px;
+      }
+
+      label:hover {
+        background: #faf8f7;
+      }
+
+      input {
+        margin-top: 3px;
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .task.done span {
+        text-decoration: line-through;
+        color: #aaa29d;
+      }
+
+      .footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      @media (max-width: 700px) {
+        .subjects {
+          grid-template-columns: 1fr;
+        }
+
+        .subject + .subject {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>📚 Plan de estudio</h1>
+        <p class="subtitle">Marcá cada tema a medida que lo estudiás.</p>
+      </header>
+
+      <div class="days" id="days"></div>
+
+      <div class="footer">Te amo, vos podes ♥.</div>
+    </div>
+
+    <script>
+      const plan = [
+        {
+          day: "Martes",
+          subjects: [
+            {
+              name: "Quirúrgica",
+              tasks: ["U1", "Cáncer de mama"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U1", "U2", "U3"],
+            },
+          ],
+        },
+
+        {
+          day: "Miércoles",
+          subjects: [
+            {
+              name: "Quirúrgica",
+              tasks: ["Tórax", "Abdomen"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U4"],
+            },
+          ],
+        },
+
+        {
+          day: "Jueves",
+          subjects: [
+            {
+              name: "Quirúrgica",
+              tasks: ["TEC", "Procesos cerebrales", "(Hidrocefalia)"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U5"],
+            },
+          ],
+        },
+
+        {
+          day: "Viernes",
+          subjects: [
+            {
+              name: "Quirúrgica",
+              tasks: ["Compresión de raquis", "SNP", "(Hidrocefalia)"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U6"],
+            },
+          ],
+        },
+
+        {
+          day: "Sábado",
+          subjects: [
+            {
+              name: "Quirúrgica",
+              tasks: ["UPP", "Quemados"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U7"],
+            },
+          ],
+        },
+
+        {
+          day: "Domingo",
+          subjects: [
+            {
+              name: "SNP",
+              tasks: ["Amputados"],
+            },
+            {
+              name: "Legal",
+              tasks: ["U8"],
+            },
+          ],
+        },
+      ];
+
+      const saved = JSON.parse(localStorage.getItem("studyProgress") || "{}");
+
+      function key(day, subject, task) {
+        return `${day}||${subject}||${task}`;
+      }
+
+      function render() {
+        const container = document.getElementById("days");
+
+        container.innerHTML = "";
+
+        plan.forEach((dayData) => {
+          const card = document.createElement("section");
+          card.className = "day";
+
+          const head = document.createElement("div");
+          head.className = "day-head";
+
+          head.innerHTML = `
       <div class="day-title">
         ${dayData.day}
       </div>
     `;
 
-    card.appendChild(head);
+          card.appendChild(head);
 
-    const subjects = document.createElement("div");
-    subjects.className = "subjects";
+          const subjects = document.createElement("div");
+          subjects.className = "subjects";
 
-    dayData.subjects.forEach((subject) => {
+          dayData.subjects.forEach((subject) => {
+            const box = document.createElement("div");
+            box.className = "subject";
 
-      const box = document.createElement("div");
-      box.className = "subject";
-
-      box.innerHTML = `
+            box.innerHTML = `
         <div class="subject-title">
           ${subject.name}
         </div>
       `;
 
-      const ul = document.createElement("ul");
+            const ul = document.createElement("ul");
 
-      subject.tasks.forEach((task) => {
+            subject.tasks.forEach((task) => {
+              const taskKey = key(dayData.day, subject.name, task);
 
-        const taskKey = key(
-          dayData.day,
-          subject.name,
-          task
-        );
+              const isDone = !!saved[taskKey];
 
-        const isDone = !!saved[taskKey];
+              const li = document.createElement("li");
 
-        const li = document.createElement("li");
+              li.className = "task" + (isDone ? " done" : "");
 
-        li.className =
-          "task" + (isDone ? " done" : "");
-
-        li.innerHTML = `
+              li.innerHTML = `
           <label>
             <input
               type="checkbox"
@@ -367,40 +313,27 @@ function render() {
           </label>
         `;
 
-        li
-          .querySelector("input")
-          .addEventListener("change", (event) => {
+              li.querySelector("input").addEventListener("change", (event) => {
+                saved[taskKey] = event.target.checked;
 
-            saved[taskKey] = event.target.checked;
+                localStorage.setItem("studyProgress", JSON.stringify(saved));
 
-            localStorage.setItem(
-              "studyProgress",
-              JSON.stringify(saved)
-            );
+                render();
+              });
 
-            render();
+              ul.appendChild(li);
+            });
 
+            box.appendChild(ul);
+            subjects.appendChild(box);
           });
 
-        ul.appendChild(li);
+          card.appendChild(subjects);
+          container.appendChild(card);
+        });
+      }
 
-      });
-
-      box.appendChild(ul);
-      subjects.appendChild(box);
-
-    });
-
-    card.appendChild(subjects);
-    container.appendChild(card);
-
-  });
-
-}
-
-render();
-
-</script>
-
-</body>
+      render();
+    </script>
+  </body>
 </html>
